@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노바 - PC</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>노바</h1>
+      <div id="status" class="status">연결 안 됨</div>
+    </header>
+
+    <section id="setup" class="panel">
+      <p class="hint">처음 한 번만 설정하면 돼요. 폰 앱과 같은 제미나이 API 키, 그리고 구글 로그인으로 폰이 쓰는 같은 드라이브 폴더(0.NOVA)를 이어요.</p>
+      <label>제미나이 API 키
+        <input id="apiKey" type="password" placeholder="앱 설정 > API 키 에서 쓰는 것과 같은 키" autocomplete="off">
+      </label>
+      <label>구글 OAuth 웹 클라이언트 ID
+        <input id="clientId" type="text" placeholder="123...apps.googleusercontent.com" autocomplete="off">
+      </label>
+      <div class="row">
+        <button id="saveSetup">저장</button>
+        <button id="signIn" disabled>구글 로그인</button>
+      </div>
+      <p class="hint small">키와 클라이언트 ID는 이 브라우저에만 저장돼요. 어디로도 전송되지 않아요.</p>
+    </section>
+
+    <section id="chatWrap" class="panel hidden">
+      <div id="log"></div>
+      <div class="composer">
+        <textarea id="input" placeholder="노바에게 말 걸기..." rows="1"></textarea>
+        <button id="send">보내기</button>
+      </div>
+      <div class="row small">
+        <span id="memCount" class="hint"></span>
+        <button id="syncNow" class="link">지금 동기화</button>
+        <button id="signOut" class="link">로그아웃</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="js/drive.js"></script>
+  <script src="js/nova.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
